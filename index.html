@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>MadasMaths by Edexcel chapter</title>
+    <style>
+      :root {
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --surface-2: #efede6;
+        --ink: #1c2430;
+        --ink-soft: #4a5568;
+        --ink-faint: #71809a;
+        --line: #ddd8cc;
+        --accent: #0f5e52;
+        --accent-bg: #e2efec;
+        --warn-bg: #fdf3e0;
+        --warn-ink: #7a5410;
+        --chip-bg: #ffffff;
+        --chip-on: #0f5e52;
+        --shadow: 0 1px 2px rgba(28, 36, 48, .06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12161c;
+          --surface: #1a2029;
+          --surface-2: #222a35;
+          --ink: #e8ecf1;
+          --ink-soft: #aeb9c7;
+          --ink-faint: #7e8b9c;
+          --line: #2e3846;
+          --accent: #5fc9b4;
+          --accent-bg: #17332d;
+          --warn-bg: #3a2f16;
+          --warn-ink: #e8c37a;
+          --chip-bg: #1a2029;
+          --chip-on: #17332d;
+          --shadow: none;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+
+      header.intro { padding: 28px 0 8px; }
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.7rem, 5vw, 2.4rem);
+        line-height: 1.15;
+        margin: 0 0 10px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .lede { color: var(--ink-soft); font-size: 1rem; margin: 0 0 14px; max-width: 62ch; }
+      .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+        padding: 6px 12px; font-size: .85rem; color: var(--ink-soft); box-shadow: var(--shadow);
+      }
+      .stat strong { color: var(--ink); font-weight: 700; }
+
+      /* Sticky toolbar */
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        padding: 14px 0 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .searchrow { display: flex; gap: 8px; }
+      .searchbox { position: relative; flex: 1; }
+      .searchbox svg {
+        position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+        width: 18px; height: 18px; color: var(--ink-faint); pointer-events: none;
+      }
+      #search {
+        width: 100%; min-height: 44px; padding: 10px 40px 10px 38px;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface); color: var(--ink);
+        font-size: 1rem; appearance: none;
+      }
+      #search:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      #clearSearch {
+        position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+        width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent;
+        color: var(--ink-faint); font-size: 1.15rem; cursor: pointer; display: none;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .chip {
+        min-height: 36px; padding: 6px 14px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink-soft);
+        font-size: .88rem; font-weight: 600; cursor: pointer;
+      }
+      .chip[aria-pressed="true"] { background: var(--chip-on); border-color: var(--chip-on); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .chip[aria-pressed="true"] { color: var(--accent); background: var(--accent-bg); border-color: var(--accent); }
+      }
+      .jump { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: .88rem; }
+      .jump a { color: var(--accent); text-decoration: none; font-weight: 600; padding: 6px 2px; display: inline-block; }
+      .jump a:hover { text-decoration: underline; }
+      #resultCount { font-size: .85rem; color: var(--ink-faint); margin: 10px 0 0; min-height: 1.2em; }
+
+      /* Year / section headings */
+      h2.year {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.65rem; margin: 40px 0 4px; padding-top: 8px;
+      }
+      h3.section {
+        font-size: .95rem; text-transform: uppercase; letter-spacing: .09em;
+        color: var(--accent); margin: 26px 0 12px; font-weight: 700;
+      }
+
+      /* Chapter cards */
+      .chapter {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        margin: 0 0 14px; box-shadow: var(--shadow); overflow: hidden;
+        scroll-margin-top: 150px;
+      }
+      .chapter-head {
+        display: flex; align-items: baseline; gap: 12px;
+        padding: 14px 16px 10px;
+      }
+      .chnum {
+        flex: none; font-family: Georgia, serif; font-weight: 700; font-size: 1.05rem;
+        color: var(--accent); background: var(--accent-bg);
+        border-radius: 8px; padding: 3px 10px; white-space: nowrap;
+      }
+      .chtitle { font-weight: 700; font-size: 1.05rem; }
+      .chcount { margin-left: auto; flex: none; font-size: .8rem; color: var(--ink-faint); white-space: nowrap; }
+      .chnote { padding: 0 16px 12px; color: var(--ink-soft); font-size: .92rem; margin: 0; }
+      .chnote a { color: var(--accent); font-weight: 600; }
+      ul.booklets { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      li.booklet { border-bottom: 1px solid var(--line); }
+      li.booklet:last-child { border-bottom: 0; }
+      a.blink {
+        display: flex; align-items: center; gap: 12px;
+        padding: 11px 16px; min-height: 48px;
+        text-decoration: none; color: var(--ink);
+      }
+      a.blink:hover { background: var(--surface-2); }
+      a.blink:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .bmain { flex: 1; min-width: 0; }
+      .btitle { font-weight: 600; font-size: .98rem; display: block; }
+      .bnote { display: block; font-size: .85rem; color: var(--ink-soft); margin-top: 1px; }
+      .also {
+        display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .02em;
+        background: var(--accent-bg); color: var(--accent);
+        border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; white-space: nowrap;
+      }
+      .kind {
+        flex: none; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+        border-radius: 6px; padding: 3px 8px; white-space: nowrap;
+      }
+      .kind-exam { background: #fdeeda; color: #8a5a12; }
+      .kind-practice { background: var(--accent-bg); color: var(--accent); }
+      .kind-nosol { background: var(--surface-2); color: var(--ink-soft); }
+      .kind-other { background: var(--surface-2); color: var(--ink-soft); }
+      @media (prefers-color-scheme: dark) {
+        .kind-exam { background: #3d2f14; color: #eec27f; }
+      }
+      .ext { flex: none; color: var(--ink-faint); width: 16px; height: 16px; }
+      .empty-note { padding: 4px 16px 14px; color: var(--ink-soft); font-size: .92rem; margin: 0; }
+      .empty-note a { color: var(--accent); font-weight: 600; }
+
+      .offspec-note {
+        background: var(--warn-bg); color: var(--warn-ink);
+        border-radius: 10px; padding: 12px 16px; font-size: .92rem; margin: 0 0 16px;
+      }
+      .noresults {
+        display: none; text-align: center; padding: 40px 16px; color: var(--ink-soft);
+      }
+      .noresults strong { display: block; font-size: 1.05rem; color: var(--ink); margin-bottom: 4px; }
+      .tracker { margin: 20px 0 8px; }
+      .tracker h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; margin: 0 0 10px; }
+      .tracker iframe { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+      footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: .85rem; }
+      footer a { color: var(--accent); }
+      .hidden { display: none !important; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="intro">
+        <h1>MadasMaths by Edexcel chapter</h1>
+        <p class="lede">MadasMaths booklets sorted by Edexcel A-level Maths chapter — Year 1 and Year 2, Pure, Statistics and Mechanics. Every link opens the worksheet PDF on madasmaths.com, free, no sign-in. Booklets marked <strong>Practice</strong> are for working through; <strong>Exam questions</strong> are past-paper-style questions; <strong>Questions only</strong> versions have no worked solutions. MadasMaths was written mostly for the old spec, so anything that is only on the Further Maths spec is flagged or listed separately at the bottom — skip those for the mocks.</p>
+        <div class="stats">
+          <span class="stat"><strong>213</strong> booklets</span>
+          <span class="stat"><strong>45</strong> Edexcel chapters</span>
+          <span class="stat"><strong>43</strong> chapters with booklets</span>
+          <span class="stat">All links checked 1 Dec 2026</span>
+        </div>
+      </header>
+      <section class="tracker" id="tracker">
+        <h2>Revision tracker</h2>
+        <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRyFdk6V9BDwihXJEKXKafHKW3qdEFSMsh4FlIsaPCvlbPokxh6i8nTP-fnGeZvRaVo49W00GnkvTeJ/pubhtml?widget=true&amp;headers=false" title="Revision tracker spreadsheet" loading="lazy"></iframe>
+      </section>
+
+      <div class="toolbar">
+        <div class="searchrow">
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Search booklets — try “integration” or “binomial”" aria-label="Search booklets" autocomplete="off" />
+            <button id="clearSearch" type="button" aria-label="Clear search">×</button>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by booklet type">
+          <button class="chip" type="button" data-kind="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-kind="practice" aria-pressed="false">Practice</button>
+          <button class="chip" type="button" data-kind="exam" aria-pressed="false">Exam questions</button>
+          <button class="chip" type="button" data-kind="nosol" aria-pressed="false">Questions only</button>
+        </div>
+        <nav class="jump" aria-label="Jump to section">
+          <a href="#y1-pure">Y1 Pure</a>
+          <a href="#y1-stats">Y1 Statistics</a>
+          <a href="#y1-mech">Y1 Mechanics</a>
+          <a href="#y2-pure">Y2 Pure</a>
+          <a href="#y2-stats">Y2 Statistics</a>
+          <a href="#y2-mech">Y2 Mechanics</a>
+          <a href="#offspec">Not on spec</a>
+        </nav>
+        <p id="resultCount" aria-live="polite"></p>
+      </div>
+
+      <main id="content"></main>
+
+      <div class="noresults" id="noResults">
+        <strong>No booklets match</strong>
+        Try a shorter search, or clear the type filter.
+      </div>
+
+      <footer>
+        Booklets from <a href="https://www.madasmaths.com" target="_blank" rel="noopener">madasmaths.com</a>. Chapter order follows the Edexcel Pearson textbooks (Pure Mathematics Year 1 &amp; 2; Statistics &amp; Mechanics Year 1 &amp; 2). Cross-listed booklets appear under each chapter they cover and are marked “also in …”.
+      </footer>
+    </div>
+
+    <script>
+      // kind: practice | exam | nosol | other  (derived from the report's notes)
+      // b: [title, note, url, alsoIn?]
+      var DATA = [
+      { year: "Year 1", sections: [
+        { id: "y1-pure", name: "Pure", chapters: [
+          { n: "1", title: "Algebraic expressions", booklets: [
+            ["Indices — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/indices_exam_questions.pdf"],
+            ["Indices — practice", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/indices_practice.pdf"],
+            ["Indices — practice (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/indices_practice_student_version.pdf"],
+            ["Surds — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/surd_exam_questions.pdf"],
+            ["Surds", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/surds.pdf"],
+            ["Surds (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/surds_student_version.pdf"],
+            ["Algebraic fractions", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/algebraic_fractions.pdf"],
+            ["Algebraic fractions — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/algebraic_fractions_exam_questions.pdf"],
+            ["Identities", "Algebraic identities and proof", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/identities.pdf"]
+          ]},
+          { n: "2", title: "Quadratics", booklets: [
+            ["Quadratics — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/quadratics_exam_questions.pdf"],
+            ["Quadratic sketching", "Sketching quadratics", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/quadratic_sketching.pdf"],
+            ["The discriminant — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/discriminant_exam_questions.pdf"],
+            ["The discriminant — practice", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/discriminant_practice.pdf"]
+          ]},
+          { n: "3", title: "Equations and inequalities", booklets: [
+            ["Equations — exam questions I", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/equations_exam_questions_i.pdf"],
+            ["Inequalities — basic practice", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/inequalities_basic_practice.pdf"],
+            ["Inequalities — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/inequalities_exam_questions.pdf"],
+            ["Inequalities", "Harder inequalities", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/inequalities.pdf"]
+          ]},
+          { n: "4", title: "Graphs and transformations", booklets: [
+            ["Cubic sketching", "Sketching cubics", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/cubic_sketching.pdf"],
+            ["Cubics — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/cubics_exam_questions.pdf"],
+            ["Reciprocal functions", "Graphs of reciprocal functions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/reciprocal_functions.pdf"],
+            ["Transformations of graphs — practice", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/transformations_of_graphs_practice.pdf"],
+            ["Transformations of graphs — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/transformations_of_graphs_exam_questions.pdf"],
+            ["Transformations of graphs — practice (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/transformations_of_graphs_practice_student_version.pdf"]
+          ]},
+          { n: "5", title: "Straight line graphs", booklets: [
+            ["Straight lines — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/line_coordinate_geometry_exam_questions.pdf"],
+            ["Straight lines — practice", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/line_coordinate_geometry_practice.pdf"]
+          ]},
+          { n: "6", title: "Circles", booklets: [
+            ["Circles (coordinate geometry) — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/circle_coordinate_geometry_exam_questions.pdf"]
+          ]},
+          { n: "7", title: "Algebraic methods", booklets: [
+            ["Polynomials — exam questions (intro)", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/polynomials_exam_questions_intro.pdf"],
+            ["Polynomials — practice (intro)", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/polynomials_practice_intro.pdf"],
+            ["Advanced equation-solving skills", "Harder equation solving", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/equations_advanced_skills.pdf"]
+          ]},
+          { n: "8", title: "The binomial expansion", booklets: [
+            ["Binomial expansion — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/binomial_expansions_exam_questions.pdf"],
+            ["Binomial expansion — practice", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/binomial_expansions_practice.pdf"]
+          ]},
+          { n: "9", title: "Trigonometric ratios", booklets: [
+            ["Minor trig ratios", "Sine/cosine rules and area of a triangle (also covers sec/cosec/cot)", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometry_minor_trig_ratios.pdf", "Y2 Pure Ch 6"],
+            ["Trigonometric graphs", "Graphs of sin, cos, tan", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometric_graphs.pdf"]
+          ]},
+          { n: "10", title: "Trigonometric identities and equations", booklets: [
+            ["Trigonometric identities", "With solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometric_identities_with_solutions.pdf"],
+            ["Pythagorean identities", "sin²+cos²=1 and sec²=1+tan²", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometry_pythagorean_identities.pdf", "Y2 Pure Ch 6"],
+            ["Trigonometric equations", "", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometric_equations.pdf", "Y2 Pure Ch 7"],
+            ["Trigonometric equations — introduction", "Introductory equations", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometric_equations_introduction.pdf"],
+            ["Trigonometric general solutions", "General solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometric_general_solutions.pdf"],
+            ["Trigonometry — introductory exam equations", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometry_introduction_exam_equations.pdf"],
+            ["Trigonometry — exam questions", "Mixed trig exam questions (Ch 9–10)", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometry_exam_questions.pdf", "Y2 Pure Ch 7"]
+          ]},
+          { n: "11", title: "Vectors", booklets: [
+            ["Vector algebra — introduction", "2D vectors", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/vector_algebra_introduction.pdf"]
+          ]},
+          { n: "12", title: "Differentiation", booklets: [
+            ["Introduction to calculus — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/calculus/calculus_introduction_exam_questions.pdf"],
+            ["Differentiation — practice I", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/calculus/differentiation_practice_i.pdf"],
+            ["Optimisation problems", "Stationary points and optimisation", "https://madasmaths.com/archive/maths_booklets/basic_topics/calculus/differentiation_optimization_problems.pdf"],
+            ["Differentiation from first principles", "First principles", "https://madasmaths.com/archive/maths_booklets/further_topics/various/differentiation_from_first_principles.pdf"]
+          ]},
+          { n: "13", title: "Integration", booklets: [
+            ["Integration — introduction", "Introductory integration", "https://madasmaths.com/archive/maths_booklets/basic_topics/calculus/integration_intro.pdf"],
+            ["Integration — areas (intro)", "Areas under curves", "https://madasmaths.com/archive/maths_booklets/basic_topics/calculus/integration_areas_intro.pdf"],
+            ["Integration — basics", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_basics.pdf"],
+            ["Integration — basics (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_basics_student_version.pdf"]
+          ]},
+          { n: "14", title: "Exponentials and logarithms", booklets: [
+            ["Logarithms — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/logarithms_exam_questions.pdf"],
+            ["Logarithms — practice", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/logarithms_practice.pdf"],
+            ["Exponentials and logarithms — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/exponentials_logarithms_exam_questions.pdf"],
+            ["Exponentials and logarithms — practice", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/exponentials_logarithms_practice.pdf"]
+          ]}
+        ]},
+        { id: "y1-stats", name: "Statistics", chapters: [
+          { n: "1", title: "Data collection", empty: "No matching MadasMaths booklet. This chapter covers sampling methods and the large data set.", booklets: [] },
+          { n: "2", title: "Measures of location and spread", booklets: [
+            ["Data analysis", "Averages, spread and coding", "https://madasmaths.com/archive/maths_booklets/statistics/data_analysis.pdf", "Y1 Statistics Ch 3"],
+            ["Data analysis — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/statistics/data_analysis_exam_questions.pdf", "Y1 Statistics Ch 3"]
+          ]},
+          { n: "3", title: "Representations of data", booklets: [
+            ["Data analysis", "Box plots, cumulative frequency, histograms", "https://madasmaths.com/archive/maths_booklets/statistics/data_analysis.pdf", "Y1 Statistics Ch 2"],
+            ["Data analysis — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/statistics/data_analysis_exam_questions.pdf", "Y1 Statistics Ch 2"]
+          ]},
+          { n: "4", title: "Correlation", booklets: [
+            ["Correlation and regression", "Correlation and linear regression", "https://madasmaths.com/archive/maths_booklets/statistics/correlation_and_regression.pdf", "Y2 Statistics Ch 1"]
+          ]},
+          { n: "5", title: "Probability", booklets: [
+            ["Probability", "Practice", "https://madasmaths.com/archive/maths_booklets/statistics/probability.pdf", "Y2 Statistics Ch 2"],
+            ["Combinations and permutations", "Counting methods", "https://madasmaths.com/archive/maths_booklets/statistics/combinations_and_permutations.pdf"]
+          ]},
+          { n: "6", title: "Statistical distributions", booklets: [
+            ["Binomial distribution", "Practice", "https://madasmaths.com/archive/maths_booklets/statistics/binomial_distribution.pdf"],
+            ["Discrete random variables", "Practice", "https://madasmaths.com/archive/maths_booklets/statistics/discrete_random_variables.pdf"]
+          ]},
+          { n: "7", title: "Hypothesis testing", booklets: [
+            ["Hypothesis testing — introduction", "Binomial hypothesis tests", "https://madasmaths.com/archive/maths_booklets/statistics/hypothesis_testing_introduction.pdf"]
+          ]}
+        ]},
+        { id: "y1-mech", name: "Mechanics", chapters: [
+          { n: "8", title: "Modelling in mechanics", booklets: [
+            ["Vectors in mechanics", "Vectors as forces and velocities", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_vectors_applications.pdf"],
+            ["Resultants", "Resolving and combining forces", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_resultants.pdf", "Y1 Mechanics Ch 10"]
+          ]},
+          { n: "9", title: "Constant acceleration", booklets: [
+            ["Kinematics", "SUVAT equations", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_kinematics.pdf"],
+            ["Kinematic graphs", "Displacement-time and velocity-time graphs", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_kinematic_graphs.pdf"],
+            ["Kinematics using calculus", "", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_m2_kinematics_using_calculus.pdf", "Y1 Mechanics Ch 11"]
+          ]},
+          { n: "10", title: "Forces and motion", booklets: [
+            ["Dynamics", "F = ma", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_dynamics.pdf"],
+            ["Equilibrium", "Forces in equilibrium", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_equilibrium.pdf"],
+            ["Connected particles", "Particles connected by strings/pulleys", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_connected_particles.pdf"],
+            ["Resultants", "", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_resultants.pdf", "Y1 Mechanics Ch 8"]
+          ]},
+          { n: "11", title: "Variable acceleration", booklets: [
+            ["Kinematics using calculus", "Variable acceleration", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_m2_kinematics_using_calculus.pdf", "Y1 Mechanics Ch 9"]
+          ]}
+        ]}
+      ]},
+      { year: "Year 2", sections: [
+        { id: "y2-pure", name: "Pure", chapters: [
+          { n: "1", title: "Algebraic methods", booklets: [
+            ["Proof — general", "Incl. proof by contradiction", "https://madasmaths.com/archive/maths_booklets/further_topics/various/proof_general.pdf"],
+            ["Rational functions", "Algebraic fractions and partial fractions", "https://madasmaths.com/archive/maths_booklets/further_topics/various/rational_functions.pdf"],
+            ["Polynomials", "Factor theorem and polynomial division (harder)", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/polynomials.pdf"],
+            ["Roots of polynomial equations", "Harder — partly Further Maths level", "https://madasmaths.com/archive/maths_booklets/further_topics/various/roots_of_polynomial_equations.pdf"]
+          ]},
+          { n: "2", title: "Functions and graphs", booklets: [
+            ["Functions — practice", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/function_practice.pdf"],
+            ["Functions — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/function_exam_questions.pdf"],
+            ["Modulus function — practice", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/modulus_function_practice.pdf"],
+            ["Modulus function — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/modulus_function_exam_questions.pdf"],
+            ["Curve sketching — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/curve_sketching_exam_questions.pdf"],
+            ["Curve sketching", "Harder curve sketching", "https://madasmaths.com/archive/maths_booklets/further_topics/various/curve_sketching.pdf"],
+            ["Linearisation of graphs", "Further Maths — reduction to linear form is not on the single-Maths spec", "https://madasmaths.com/archive/maths_booklets/further_topics/various/linearization_of_graphs.pdf"]
+          ]},
+          { n: "3", title: "Sequences and series", booklets: [
+            ["Arithmetic series — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/arithmetic_series_exam_questions.pdf"],
+            ["Arithmetic series — worded questions", "Worded questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/arithmetic_series_worded_questions.pdf"],
+            ["Geometric series", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/geometric_series.pdf"],
+            ["Geometric series — worded questions", "Worded questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/geometric_series_worded_questions.pdf"],
+            ["Series — mixed exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/series_mixed_exam_questions.pdf"],
+            ["Recurrence relations", "Practice", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/recurrence_relations.pdf"],
+            ["Series expansions", "", "https://madasmaths.com/archive/maths_booklets/further_topics/various/series_expansions.pdf", "Y2 Pure Ch 4"],
+            ["Series summation — practice", "Sigma notation and sums", "https://madasmaths.com/archive/maths_booklets/further_topics/various/series_summation_practice.pdf"],
+            ["Series and integrals", "Mixed, harder", "https://madasmaths.com/archive/maths_booklets/further_topics/various/series_and_integrals.pdf"]
+          ]},
+          { n: "4", title: "Binomial expansion", booklets: [
+            ["Binomial series expansions — practice", "(1+x)^n for any rational n", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/binomial_series_expansions_practice.pdf"],
+            ["Binomial series expansions — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/binomial_series_expansions_exam_questions.pdf"],
+            ["Series expansions", "", "https://madasmaths.com/archive/maths_booklets/further_topics/various/series_expansions.pdf", "Y2 Pure Ch 3"]
+          ]},
+          { n: "5", title: "Radians", booklets: [
+            ["Geometric mensuration", "Arc length, sector and segment areas (also covers general mensuration)", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/geometric_mensuration.pdf"]
+          ]},
+          { n: "6", title: "Trigonometric functions", booklets: [
+            ["Inverse trigonometric functions", "Inverse trig functions", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometric_inverse_functions.pdf"],
+            ["Pythagorean identities", "sec²=1+tan², cosec²=1+cot²", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometry_pythagorean_identities.pdf", "Y1 Pure Ch 10"],
+            ["Minor trig ratios", "sec, cosec, cot", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometry_minor_trig_ratios.pdf", "Y1 Pure Ch 9"]
+          ]},
+          { n: "7", title: "Trigonometry and modelling", booklets: [
+            ["Compound angle identities", "sin(A±B), cos(A±B)", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometry_compound_angle_identities.pdf"],
+            ["Double angle identities", "sin 2x, cos 2x", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometry_double_angle_identities.pdf"],
+            ["R transformations", "a·cos x ± b·sin x", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometry_r_transformations.pdf"],
+            ["Trigonometric equations", "", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometric_equations.pdf", "Y1 Pure Ch 10"],
+            ["Trigonometry — exam questions", "Mixed trig exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/trigonometry/trigonometry_exam_questions.pdf", "Y1 Pure Ch 10"]
+          ]},
+          { n: "8", title: "Parametric equations", booklets: [
+            ["Parametric equations", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/parametric_equations.pdf"],
+            ["Parametric equations — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/parametric_equations_exam_questions.pdf"],
+            ["Integration in parametric form — exam questions", "68 exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/parametric_integration_exam_questions.pdf", "Y2 Pure Ch 11"]
+          ]},
+          { n: "9", title: "Differentiation", booklets: [
+            ["Differentiation — practice II", "Chain, product and quotient rules", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/differentiation_practice_ii.pdf"],
+            ["Differentiation — practice II (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/differentiation_practice_ii_student_version.pdf"],
+            ["Differentiation II — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/differentiation_ii_exam_questions.pdf"],
+            ["Differentiation — practice II exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/differentiation_practice_ii_exam_questions.pdf"],
+            ["Implicit differentiation", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/implicit_differentiation.pdf"],
+            ["Implicit equations — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/implicit_equations_exam_questions.pdf"],
+            ["Related rates of change", "Connected rates of change", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/related_rates_of_change.pdf"],
+            ["Differentiation — practice III", "Harder", "https://madasmaths.com/archive/maths_booklets/further_topics/various/differentiation_practice_iii.pdf"]
+          ]},
+          { n: "10", title: "Numerical methods", booklets: [
+            ["Numerical solutions of equations", "Locating roots, iteration, Newton–Raphson", "https://madasmaths.com/archive/maths_booklets/standard_topics/various/numerical_solutions_of_equations.pdf"]
+          ]},
+          { n: "11", title: "Integration", booklets: [
+            ["Integration — areas", "Areas between curves", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_areas.pdf"],
+            ["Integration by reverse chain rule", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_by_reverse_chain_rule.pdf"],
+            ["Integration by reverse chain rule (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_by_reverse_chain_rule_student_version.pdf"],
+            ["Integration by substitution", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_by_substitution.pdf"],
+            ["Integration by substitution (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_by_substitution_student_version.pdf"],
+            ["Integration by parts", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_by_parts.pdf"],
+            ["Integration by parts (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_by_parts_student_version.pdf"],
+            ["Integration by trigonometric identities", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_by_trigonometric_identities.pdf"],
+            ["Integration by trigonometric identities (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_by_trigonometric_identities_student_version.pdf"],
+            ["Integration by partial fractions", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_partial_fractions.pdf"],
+            ["Integration by partial fractions (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_partial_fractions_student_version.pdf"],
+            ["Integration by a special manipulation", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_by_a_special_manipulation.pdf"],
+            ["Integration by a special manipulation (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_by_a_special_manipulation_student_version.pdf"],
+            ["Integration — indefinite mix", "Mixed indefinite integrals", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_indefinite_mix.pdf"],
+            ["Integration — indefinite mix (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_indefinite_mix_student_version.pdf"],
+            ["Integration — indefinite mix (condensed student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_indefinite_mix_student_version_condense.pdf"],
+            ["Integration — structured exam questions I", "Exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_structured_exam_questions_part_i.pdf"],
+            ["Volumes of revolution", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_volume_of_revolution.pdf"],
+            ["Numerical integration", "Trapezium rule", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/integration_numerical.pdf"],
+            ["Separable differential equations (no context)", "Practice", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/odes_separable_no_context.pdf"],
+            ["Differential equations — context and modelling", "Modelling with differential equations", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/odes_context_modelling.pdf"],
+            ["Integration in parametric form — exam questions", "68 exam questions", "https://madasmaths.com/archive/maths_booklets/standard_topics/integration/parametric_integration_exam_questions.pdf", "Y2 Pure Ch 8"],
+            ["1st order differential equations — practice", "Practice", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/1st_order_differential_equations_practice.pdf"],
+            ["1st order differential equations — exam questions", "Exam questions", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/1st_order_differential_equations_exam_questions.pdf"],
+            ["1st order differential equations — substitutions", "Practice", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/1st_order_differential_equations_substitutions.pdf"],
+            ["Integration — structured exam questions II", "Exam questions", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/integration_structured_exam_questions_part_ii.pdf"],
+            ["Integration — definite megamix", "Stretch: hard mixed definite integrals", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/integration_definite_megamix.pdf"],
+            ["Integration — definite megamix (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/integration_definite_megamix_student_version.pdf"],
+            ["Integration — indefinite megamix", "Stretch: hard mixed indefinite integrals", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/integration_indefinite_megamix.pdf"],
+            ["Integration — indefinite megamix (student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/integration_indefinite_megamix_student_version.pdf"],
+            ["Integration — indefinite megamix (condensed student version)", "Questions only, no solutions", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/integration_indefinite_megamix_student_version_condense.pdf"]
+          ]},
+          { n: "12", title: "Vectors", note: "Also see Y1 Pure Ch 11 (Vector algebra — introduction) for 2D vectors.", booklets: [
+            ["Vectors — exam questions A", "3D vectors", "https://madasmaths.com/archive/maths_booklets/further_topics/linear_algebra/vector_exam_questions_part_a.pdf"],
+            ["Vectors — practice A", "3D vectors", "https://madasmaths.com/archive/maths_booklets/further_topics/linear_algebra/vector_practice_part_a.pdf"],
+            ["Vectors — exam questions B", "3D vectors", "https://madasmaths.com/archive/maths_booklets/further_topics/linear_algebra/vectors_exam_questions_part_b.pdf"],
+            ["Vectors — practice B", "3D vectors", "https://madasmaths.com/archive/maths_booklets/further_topics/linear_algebra/vectors_practice_part_b.pdf"]
+          ]}
+        ]},
+        { id: "y2-stats", name: "Statistics", chapters: [
+          { n: "1", title: "Regression, correlation and hypothesis testing", booklets: [
+            ["Correlation and regression", "", "https://madasmaths.com/archive/maths_booklets/statistics/correlation_and_regression.pdf", "Y1 Statistics Ch 4"]
+          ]},
+          { n: "2", title: "Conditional probability", booklets: [
+            ["Probability", "", "https://madasmaths.com/archive/maths_booklets/statistics/probability.pdf", "Y1 Statistics Ch 5"],
+            ["Contingency tables", "Two-way tables and conditional probability", "https://madasmaths.com/archive/maths_booklets/statistics/contingency_tables.pdf"]
+          ]},
+          { n: "3", title: "The normal distribution", booklets: [
+            ["Normal variables", "Practice", "https://madasmaths.com/archive/maths_booklets/statistics/normal_variables.pdf"],
+            ["Normal distribution calculations", "Practice", "https://madasmaths.com/archive/maths_booklets/statistics/normal_distribution_calculations.pdf"],
+            ["Distributional approximations", "Approximating a binomial with a normal", "https://madasmaths.com/archive/maths_booklets/statistics/distributional_approximations.pdf"],
+            ["Hypothesis testing with the normal distribution", "Practice", "https://madasmaths.com/archive/maths_booklets/statistics/hypothesis_testing_normal_distribution.pdf"]
+          ]}
+        ]},
+        { id: "y2-mech", name: "Mechanics", chapters: [
+          { n: "4", title: "Moments", booklets: [
+            ["Moments", "Turning effects and equilibrium", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_m2_moments.pdf"],
+            ["Centre of mass", "Centres of mass", "https://madasmaths.com/archive/maths_booklets/mechanics/m2_centre_of_mass.pdf"]
+          ]},
+          { n: "5", title: "Forces and friction", empty: "No matching MadasMaths booklet. Closest is Dynamics (F = ma) in <a href=\"#y1-mech\">Y1 Mechanics Ch 10 — Forces and motion</a>.", booklets: [] },
+          { n: "6", title: "Projectiles", booklets: [
+            ["Projectiles", "Practice", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_m2_projectiles.pdf"]
+          ]},
+          { n: "7", title: "Applications of forces", booklets: [
+            ["Equilibrium of rigid bodies", "Static rigid bodies", "https://madasmaths.com/archive/maths_booklets/mechanics/m2_equilibrium_of_rigid_bodies.pdf"]
+          ]},
+          { n: "8", title: "Further kinematics", booklets: [
+            ["Kinematics using calculus", "Variable acceleration with vectors", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_m2_kinematics_using_calculus.pdf", "Y1 Mechanics Ch 9 & 11"]
+          ]}
+        ]}
+      ]}
+      ];
+
+      var OFFSPEC = [
+        { name: "Further Pure", booklets: [
+          ["Advanced mensuration", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/advanced_mensuration.pdf"],
+          ["Combinatorics", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/combinatorics.pdf"],
+          ["Complex numbers part 1", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/complex_numbers_part_1.pdf"],
+          ["Complex numbers part 1 — exam questions", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/complex_numbers_part_1_exam_questions.pdf"],
+          ["Complex numbers part 2", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/complex_numbers_part_2.pdf"],
+          ["Complex numbers part 2 — exam questions", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/complex_numbers_part_2_exam_questions.pdf"],
+          ["Conic sections", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/conic_sections.pdf"],
+          ["Consistency of equations", "Further, matrices", "https://madasmaths.com/archive/maths_booklets/further_topics/linear_algebra/consistency_of_equations.pdf"],
+          ["Matrices — exam questions A", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/linear_algebra/matrices_exam_questions_part_a.pdf"],
+          ["Matrices — exam questions B", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/linear_algebra/matrices_exam_questions_part_b.pdf"],
+          ["Matrices — practice", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/linear_algebra/matrices_practice.pdf"],
+          ["Groups and relations", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/groups_and_relations.pdf"],
+          ["Hyperbolic functions", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/hyperbolic_functions.pdf"],
+          ["Number theory", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/number_theory.pdf"],
+          ["Polar coordinates — practice", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/polar_coordinates_practice.pdf"],
+          ["Polar coordinates — exam questions", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/various/polar_coordinates_exam_questions.pdf"],
+          ["Proof by induction", "Further; single Maths only needs proof by contradiction", "https://madasmaths.com/archive/maths_booklets/further_topics/various/proof_by_induction.pdf"],
+          ["2nd order differential equations — practice", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/2nd_order_differential_equations_practice.pdf"],
+          ["2nd order differential equations — exam questions", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/2nd_order_differential_equations_exam_questions.pdf"],
+          ["2nd order differential equations — substitutions", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/2nd_order_differential_equations_substitutions.pdf"],
+          ["Numerical methods for differential equations", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/differential_equations_numerical_methods.pdf"],
+          ["Arc length and surfaces of revolution", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/arclength_surface_of_revolution.pdf"],
+          ["Improper integrals", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/improper_integrals.pdf"],
+          ["Reduction formulae", "Further", "https://madasmaths.com/archive/maths_booklets/further_topics/integration/reduction_formulas.pdf"],
+          ["3D geometric mensuration", "GCSE level", "https://madasmaths.com/archive/maths_booklets/basic_topics/various/3d_geometric_mensuration.pdf"]
+        ]},
+        { name: "Further Statistics", booklets: [
+          ["Geometric distribution", "Further", "https://madasmaths.com/archive/maths_booklets/statistics/geometric_distribution.pdf"],
+          ["Poisson distribution", "Further", "https://madasmaths.com/archive/maths_booklets/statistics/poisson_distribution.pdf"],
+          ["Probability density functions", "Further", "https://madasmaths.com/archive/maths_booklets/statistics/probability_density_functions.pdf"],
+          ["Sampling distributions", "Further", "https://madasmaths.com/archive/maths_booklets/statistics/probability_sampling_distributions.pdf"],
+          ["Proportion of samples", "Further", "https://madasmaths.com/archive/maths_booklets/statistics/proportion_samples.pdf"],
+          ["Related random variables", "Further", "https://madasmaths.com/archive/maths_booklets/statistics/related_random_variables.pdf"],
+          ["Rectangular distribution", "Further", "https://madasmaths.com/archive/maths_booklets/statistics/rectangular_distribution.pdf"],
+          ["t-distribution", "Further", "https://madasmaths.com/archive/maths_booklets/statistics/t_distribution.pdf"],
+          ["Goodness of fit", "Further", "https://madasmaths.com/archive/maths_booklets/statistics/goodness_of_fit.pdf"]
+        ]},
+        { name: "Further Mechanics", booklets: [
+          ["Collisions (M1)", "Further Mechanics 1 — momentum", "https://madasmaths.com/archive/maths_booklets/mechanics/m1_collisions.pdf"],
+          ["Collisions (M2)", "Further Mechanics 1 — momentum", "https://madasmaths.com/archive/maths_booklets/mechanics/m2_collisions.pdf"],
+          ["Impulse", "Further Mechanics 1 — momentum and impulse", "https://madasmaths.com/archive/maths_booklets/mechanics/m2_m3_impulse.pdf"],
+          ["Power", "Further Mechanics 1 — work, energy and power", "https://madasmaths.com/archive/maths_booklets/mechanics/m2_power.pdf"],
+          ["Work and energy", "Further Mechanics 1", "https://madasmaths.com/archive/maths_booklets/mechanics/m2_work_and_energy.pdf"],
+          ["Circular motion", "Further Mechanics 2; also overlaps A-level Physics", "https://madasmaths.com/archive/maths_booklets/mechanics/m2_m3_circular_motion.pdf"],
+          ["Elastic strings and springs", "Further Mechanics 1", "https://madasmaths.com/archive/maths_booklets/mechanics/m2_m3_elastic_strings_springs.pdf"],
+          ["Frameworks and multistructures", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m2_m4_frameworks_multistructures.pdf"],
+          ["Centre of mass (harder)", "Further Mechanics 2 — harder", "https://madasmaths.com/archive/maths_booklets/mechanics/m3_centre_of_mass.pdf"],
+          ["Gravitation problems", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m3_gravitation_problems.pdf"],
+          ["Kinematics and dynamics — easier ODEs", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m3_m4_kinematics_dynamics_easier_odes.pdf"],
+          ["Oblique collisions", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m3_m4_oblique_collisions.pdf"],
+          ["Relative motion", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m3_m4_relative_motion.pdf"],
+          ["Simple harmonic motion", "Further Mechanics; also overlaps A-level Physics", "https://madasmaths.com/archive/maths_booklets/mechanics/m3_m5_s.h.m.pdf"],
+          ["Advanced projectiles", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m3_m6_advanced_projectiles.pdf"],
+          ["Pendulum motion", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m3_m6_pendulum_motion.pdf"],
+          ["Moment of inertia calculations", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m4_m5_moment_of_inertia_calculations.pdf"],
+          ["Equilibrium and potential energy", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m4_m6_equilibrium_and_potential_energy.pdf"],
+          ["Kinematics and dynamics — harder ODEs", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m4_m6_kinematics_dynamics_harder_odes.pdf"],
+          ["Moments in vector form", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m4_m6_moments_in_vector_form.pdf"],
+          ["Polar coordinates and central forces", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m4_m6_polar_cordinates_and_central_forces.pdf"],
+          ["Rotational and translational motion", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m4_m6_rotational_and_translational_motion.pdf"],
+          ["Rotational motion", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m4_m6_rotational_motion.pdf"],
+          ["Variable mass problems", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m4_m6_variable_mass_problems.pdf"],
+          ["Vector differential equations", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m4_m6_vector_differential_equations.pdf"],
+          ["Work in vector form", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m4_m6_work_in_vector_form.pdf"],
+          ["Intrinsic coordinates", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m6_intrinsic_coordinates.pdf"],
+          ["Motion on axisymmetric surfaces", "Further Mechanics", "https://madasmaths.com/archive/maths_booklets/mechanics/m6_motion_on_axisymmetric_surfaces.pdf"]
+        ]}
+      ];
+
+      function kindOf(b) {
+        var t = (b[0] + " " + b[1]).toLowerCase();
+        if (t.indexOf("questions only") !== -1 || t.indexOf("student version") !== -1) return "nosol";
+        if (t.indexOf("exam questions") !== -1 || t.indexOf("exam equations") !== -1) return "exam";
+        if (t.indexOf("practice") !== -1) return "practice";
+        return "other";
+      }
+      var KIND_LABEL = { exam: "Exam", practice: "Practice", nosol: "No solutions", other: "Booklet" };
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function bookletHTML(b, ctx) {
+        var kind = kindOf(b);
+        var note = b[1] ? esc(b[1]) : "";
+        var also = b[3] ? '<span class="also">also in ' + esc(b[3]) + "</span>" : "";
+        var searchText = (ctx + " " + b[0] + " " + b[1]).toLowerCase();
+        return '<li class="booklet" data-kind="' + kind + '" data-search="' + esc(searchText) + '">' +
+          '<a class="blink" href="' + esc(b[2]) + '" target="_blank" rel="noopener">' +
+            '<span class="bmain"><span class="btitle">' + esc(b[0]) + also + "</span>" +
+            (note ? '<span class="bnote">' + note + "</span>" : "") + "</span>" +
+            '<span class="kind kind-' + kind + '">' + KIND_LABEL[kind] + "</span>" +
+            '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>' +
+          "</a></li>";
+      }
+
+      function chapterHTML(ch, ctx) {
+        var items = ch.booklets.map(function (b) { return bookletHTML(b, ctx + " chapter " + ch.n + " " + ch.title); }).join("");
+        var count = ch.booklets.length ? ch.booklets.length + (ch.booklets.length === 1 ? " booklet" : " booklets") : "no booklet";
+        var body = ch.booklets.length
+          ? '<ul class="booklets">' + items + "</ul>"
+          : '<p class="empty-note">' + (ch.empty || "") + "</p>";
+        var note = ch.note ? '<p class="chnote">' + esc(ch.note) + "</p>" : "";
+        return '<section class="chapter" data-chapter>' +
+          '<div class="chapter-head"><span class="chnum">Ch ' + esc(ch.n) + '</span>' +
+          '<span class="chtitle">' + esc(ch.title) + '</span>' +
+          '<span class="chcount">' + count + "</span></div>" + note + body + "</section>";
+      }
+
+      var html = "";
+      DATA.forEach(function (y) {
+        html += '<h2 class="year">' + esc(y.year) + "</h2>";
+        y.sections.forEach(function (s) {
+          html += '<h3 class="section" id="' + s.id + '">' + esc(y.year) + " · " + esc(s.name) + "</h3>";
+          s.chapters.forEach(function (ch) { html += chapterHTML(ch, y.year + " " + s.name); });
+        });
+      });
+      html += '<h2 class="year" id="offspec">Not on the single-Maths spec</h2>';
+      html += '<p class="offspec-note" data-offnote>These MadasMaths booklets are for Further Maths (or the old spec) and are <strong>not</strong> on the Edexcel single-Maths (9MA0) spec. They are listed here so they are not mistaken for revision for the mocks. A few overlap with A-level Physics (marked).</p>';
+      OFFSPEC.forEach(function (g) {
+        var items = g.booklets.map(function (b) { return bookletHTML(b, "not on spec " + g.name); }).join("");
+        html += '<section class="chapter" data-chapter>' +
+          '<div class="chapter-head"><span class="chtitle">' + esc(g.name) + '</span>' +
+          '<span class="chcount">' + g.booklets.length + " booklets</span></div>" +
+          '<ul class="booklets">' + items + "</ul></section>";
+      });
+      document.getElementById("content").innerHTML = html;
+
+      // --- Search + type filter (in-memory only) ---
+      var searchInput = document.getElementById("search");
+      var clearBtn = document.getElementById("clearSearch");
+      var resultCount = document.getElementById("resultCount");
+      var noResults = document.getElementById("noResults");
+      var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+      var activeKind = "all";
+      var totalBooklets = document.querySelectorAll(".booklet").length;
+
+      function applyFilter() {
+        var q = searchInput.value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll(".booklet").forEach(function (li) {
+          var okKind = activeKind === "all" || li.getAttribute("data-kind") === activeKind;
+          var okQ = !q || li.getAttribute("data-search").indexOf(q) !== -1;
+          var show = okKind && okQ;
+          li.classList.toggle("hidden", !show);
+          if (show) visible++;
+        });
+        document.querySelectorAll("[data-chapter]").forEach(function (sec) {
+          var anyVisible = sec.querySelector(".booklet:not(.hidden)");
+          var hasEmptyNote = sec.querySelector(".empty-note");
+          sec.classList.toggle("hidden", !anyVisible && !(hasEmptyNote && !q && activeKind === "all"));
+        });
+        var offNote = document.querySelector("[data-offnote]");
+        if (offNote) {
+          var offHead = document.getElementById("offspec");
+          var sib = offHead ? offHead.nextElementSibling : null, offAny = false;
+          while (sib) {
+            if (sib.hasAttribute("data-chapter") && !sib.classList.contains("hidden")) { offAny = true; break; }
+            sib = sib.nextElementSibling;
+          }
+          offNote.classList.toggle("hidden", !offAny);
+        }
+        document.querySelectorAll("h2.year, h3.section").forEach(function (h) {
+          // hide a heading when everything until the next heading of same/higher level is hidden
+          var el = h.nextElementSibling, any = false;
+          while (el && !/^(H2|H3)$/.test(el.tagName)) {
+            if (!el.classList.contains("hidden")) { any = true; break; }
+            el = el.nextElementSibling;
+          }
+          if (h.tagName === "H3") {
+            // section heading: look until next H2 or H3
+            el = h.nextElementSibling; any = false;
+            while (el && !/^(H2|H3)$/.test(el.tagName)) {
+              if (!el.classList.contains("hidden")) { any = true; break; }
+              el = el.nextElementSibling;
+            }
+          }
+          h.classList.toggle("hidden", !any);
+        });
+        clearBtn.style.display = q ? "block" : "none";
+        if (q || activeKind !== "all") {
+          resultCount.textContent = visible + " booklets shown";
+        } else {
+          resultCount.textContent = "";
+        }
+        noResults.style.display = visible === 0 ? "block" : "none";
+      }
+
+      searchInput.addEventListener("input", applyFilter);
+      clearBtn.addEventListener("click", function () {
+        searchInput.value = "";
+        applyFilter();
+        searchInput.focus();
+      });
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          activeKind = chip.getAttribute("data-kind");
+          applyFilter();
+        });
+      });
+    </script>
+  </body>
+</html>
